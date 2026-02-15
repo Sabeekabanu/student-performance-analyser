@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Schedule - College Performance Analyzer</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+<script src="{{ url_for('static', filename='schedule.js') }}" defer></script>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="logo">🎓</div>
+        <div class="header-text">
+          <h1>College Performance Analyzer</h1>
+          <p>Advanced Student Performance Tracking System</p>
+        </div>
+      </div>
+    <div class="tabs">
+  <a class="tab" href="{{ url_for('input') }}">📝 Input</a>
+  <a class="tab" href="{{ url_for('results') }}">📊 Results</a>
+  <a class="tab active" href="{{ url_for('schedule') }}">📅 Study Schedule</a>
+  <a class="tab" href="{{ url_for('history') }}">📚 History</a>
+  <a class="tab " href="{{ url_for('analytics') }}">📈 Analytics</a>
+  <a class="tab" href="{{ url_for('compare') }}">⚖️ Compare</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content active">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📅</div>
+        <h3>Personalized Study Schedule Generator</h3>
+      </div>
+      
+      <div id="student-info" style="margin-bottom: 25px; padding: 20px; background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(139, 92, 246, 0.05)); border-radius: 16px; border-left: 5px solid #6366f1;">
+        <!-- Student info will be loaded here -->
+      </div>
+
+      <div class="form-grid">
+        <div class="input-group">
+          <label>Exam Date<span class="required">*</span></label>
+          <input type="date" id="examDate" onchange="updateSchedulePreview()">
+        </div>
+
+        <div class="input-group">
+          <label>Schedule Type</label>
+          <select id="scheduleType" onchange="updateSchedulePreview()">
+            <option value="balanced">Balanced - All Subjects Equally</option>
+            <option value="weak">Focus on Weak Subjects (Below 60%)</option>
+            <option value="major">Prioritize Major Subjects</option>
+            <option value="intensive">Intensive Revision Mode</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>Daily Study Hours</label>
+          <input type="number" id="dailyStudyHours" min="1" max="12" value="4" step="0.5" onchange="updateSchedulePreview()">
+        </div>
+
+        <div class="input-group">
+          <label>Break Duration (minutes)</label>
+          <input type="number" id="breakDuration" min="5" max="60" value="15" step="5" onchange="updateSchedulePreview()">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>
+          <input type="checkbox" id="includeRevision" checked onchange="updateSchedulePreview()" style="width: auto; margin-right: 8px;">
+          Include Revision Days Before Exam
+        </label>
+      </div>
+
+      <div id="schedule-preview" style="margin: 25px 0;"></div>
+
+      <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <button class="btn btn-primary" onclick="generateSchedule()" style="flex: 1;">📅 Generate Detailed Schedule</button>
+        <button class="btn btn-success" onclick="downloadPDF()" style="flex: 1;">📥 Download PDF</button>
+      </div>
+
+      <div id="schedule-output" style="margin-top: 30px;"></div>
+    </div>
+  </div>
+</div>
+
+<script src="schedule.js"></script>
+
+</body>
+</html>

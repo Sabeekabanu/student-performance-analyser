@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Input - College Performance Analyzer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+<script src="{{ url_for('static', filename='input.js') }}" defer></script>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="logo">🎓</div>
+        <div class="header-text">
+          <h1>College Performance Analyzer</h1>
+          <p>Advanced Student Performance Tracking System</p>
+        </div>
+      </div>
+ <div class="tabs">
+  <a class="tab active" href="{{ url_for('input') }}">📝 Input</a>
+  <a class="tab" href="{{ url_for('results') }}">📊 Results</a>
+  <a class="tab" href="{{ url_for('schedule') }}">📅 Study Schedule</a>
+  <a class="tab" href="{{ url_for('history') }}">📚 History</a>
+  <a class="tab " href="{{ url_for('analytics') }}">📈 Analytics</a>
+  <a class="tab" href="{{ url_for('compare') }}">⚖️ Compare</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content active">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">👤</div>
+        <h3>Student Information</h3>
+      </div>
+      
+      <div class="form-grid">
+        <div class="input-group">
+          <label>Student Name<span class="required">*</span></label>
+          <input type="text" id="studentName" placeholder="Enter full name">
+        </div>
+        
+        <div class="input-group">
+          <label>Registration Number<span class="required">*</span></label>
+          <input type="text" id="regNo" placeholder="e.g., 2024CS001">
+        </div>
+
+        <!-- NEW: Exam Name Field -->
+        <div class="input-group">
+          <label>Exam Name<span class="required">*</span></label>
+          <select id="examName">
+            <option value="">Select Exam</option>
+            <option value="CIA-1">CIA-1 (Continuous Internal Assessment 1)</option>
+            <option value="CIA-2">CIA-2 (Continuous Internal Assessment 2)</option>
+            <option value="CIA-3">CIA-3 (Continuous Internal Assessment 3)</option>
+            <option value="Mid-Term">Mid-Term Examination</option>
+            <option value="Semester">Semester Examination</option>
+            <option value="Final">Final Examination</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <!-- NEW: Custom Exam Name (shows only when "Other" is selected) -->
+        <div class="input-group" id="customExamGroup" style="display: none;">
+          <label>Custom Exam Name<span class="required">*</span></label>
+          <input type="text" id="customExamName" placeholder="e.g., Assignment 1, Quiz 1">
+        </div>
+        
+        <div class="input-group">
+          <label>Program Type<span class="required">*</span></label>
+          <select id="programType" onchange="updateYearOptions()">
+            <option value="">Select Program</option>
+            <option value="UG">UG (Under Graduate)</option>
+            <option value="PG">PG (Post Graduate)</option>
+          </select>
+        </div>
+        
+        <div class="input-group">
+          <label>Year<span class="required">*</span></label>
+          <select id="year">
+            <option value="">Select Year</option>
+          </select>
+        </div>
+        
+        <div class="input-group">
+          <label>Attendance (%)</label>
+          <input type="number" id="attendance" min="0" max="100" placeholder="e.g., 85">
+        </div>
+        
+        <div class="input-group">
+          <label>Study Hours/Day</label>
+          <input type="number" id="studyHours" min="0" max="24" step="0.5" placeholder="e.g., 3.5">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📚</div>
+        <h3>Subject Marks</h3>
+      </div>
+      
+     <div class="input-group">
+          <label>Total Marks per Subject<span class="required">*</span></label>
+          <select id="totalMarks" onchange="updateAllTotals()">
+            <option value="50">50 Marks</option>
+            <option value="75">75 Marks</option>
+            <option value="100" selected>100 Marks</option>
+          </select>
+        </div>
+      
+      <div class="subject-section major">
+        <div class="section-header">
+          <div class="section-badge">🎯</div>
+          <h4>Major Subjects</h4>
+        </div>
+        <div class="subject-list" id="major-subjects"></div>
+        <button class="btn btn-light btn-sm" onclick="addSubject('major')">+ Add Major Subject</button>
+      </div>
+      
+      <div class="subject-section non-major">
+        <div class="section-header">
+          <div class="section-badge">📖</div>
+          <h4>Non-Major Subjects</h4>
+        </div>
+        <div class="subject-list" id="non-major-subjects"></div>
+        <button class="btn btn-light btn-sm" onclick="addSubject('non-major')">+ Add Non-Major Subject</button>
+      </div>
+      
+      <div class="subject-section addon">
+        <div class="section-header">
+          <div class="section-badge">⭐</div>
+          <h4>Add-On Subjects</h4>
+        </div>
+        <div class="subject-list" id="addon-subjects"></div>
+        <button class="btn btn-light btn-sm" onclick="addSubject('addon')">+ Add Add-On Subject</button>
+      </div>
+    </div>
+    
+    <button class="btn btn-primary btn-block" onclick="analyzePerformance()">🔍 Analyze Performance</button>
+    <button class="btn btn-secondary btn-block" onclick="clearForm()">🔄 Clear Form</button>
+  </div>
+</div>
+
+</body>
+</html>
